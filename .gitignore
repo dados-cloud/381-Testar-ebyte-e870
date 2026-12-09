@@ -1,0 +1,18 @@
+# Segredos e arquivos locais com chaves LoRaWAN (nunca commitar AppKey)
+.env
+.env.*
+*.local.json
+config/devices.local.json
+*appkey*
+*secret*
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

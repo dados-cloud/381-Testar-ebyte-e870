@@ -1,0 +1,11 @@
+{
+  "name": "enebras-lorawan-e870",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Integração de sensores Dragino (LHT52 e LWL02) ao gateway LoRaWAN EBYTE E870-L915LG11-S - Projeto Enebras",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "decode": "node scripts/test-decoder.mjs"
+  }
+}

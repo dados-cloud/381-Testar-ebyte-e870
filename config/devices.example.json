@@ -1,0 +1,38 @@
+{
+  "_aviso": "NUNCA preencha AppKey neste arquivo versionado. Copie para config/devices.local.json (ignorado pelo .gitignore).",
+  "region": "AU915",
+  "subBand": 2,
+  "channels": "8-15",
+  "lorawanVersion": "1.0.3",
+  "activation": "OTAA",
+  "gateway": {
+    "model": "EBYTE E870-L915LG11-S",
+    "firmware": "v2.4-Router-trsw-knup",
+    "localIp": "192.168.10.1",
+    "packetForwarderPort": 1700,
+    "cellular": {
+      "carrierTest": "Vivo IoT",
+      "apn": "",
+      "username": "",
+      "password": ""
+    }
+  },
+  "devices": [
+    {
+      "name": "enebras-lht52-temp-umid",
+      "model": "Dragino LHT52",
+      "serialNumber": "HT526542831",
+      "devEUI": "A8404116BF63D5EF",
+      "appEUI": "A840410000000100",
+      "appKey": "<PREENCHER_DA_ETIQUETA_NAO_COMMITAR>"
+    },
+    {
+      "name": "enebras-lwl02-vazamento",
+      "model": "Dragino LWL02",
+      "serialNumber": "WL026503414",
+      "devEUI": "A84041A191633BF6",
+      "appEUI": "<PREENCHER_DA_ETIQUETA_DA_CAIXA>",
+      "appKey": "<PREENCHER_DA_ETIQUETA_NAO_COMMITAR>"
+    }
+  ]
+}
