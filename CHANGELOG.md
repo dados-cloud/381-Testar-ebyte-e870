@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026-12-15] – LoRaWAN
+### Adicionado
+- LWL02 funcionando: acesso serial (115200, `AT+C...`), sub-banda 2, cadastro no TTN, testes de detecção.
+- `docs/gateway-4g.md`: investigação do 4G.
+- `docs/dashboard-tagoio.md` e painel HTML em `dashboards/` (padrão Enebras, bateria em %).
+
+### Corrigido
+- Gateway confirmado ouvindo os 8 canais da sub-banda 2.
+
+### Pendente
+- 4G do gateway (CSQ 0), downlink (ganho de antena).
+
 ## [2026-12-14b] – LoRaWAN
 ### Adicionado
 - `sensor-lwl02.md`: identificação, pinagem do conector serial, ligação e procedimento AT.

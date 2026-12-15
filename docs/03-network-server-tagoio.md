@@ -2,17 +2,17 @@
 
 ## 1. The Things Network (TTN)
 
-- **Gateway cadastrado:** `enebras-e870-01` (`eu1.cloud.thethings.network`), plano **AU915 FSB2**.
+- **Gateway cadastrado:** `enebras-e870-01` (`eu1.cloud.thethings.network`), plano **AU915 FSB2** (8 canais confirmados com `Center frequency 1 = 917100000`).
 - **LHT52:** ✅ Cadastrado e enviando uplinks para TTN → TagoIO.
-- **LWL02:** ⏳ Fazendo *join request* (`DevEUI`: `A84041A191633BF6`, `JoinEUI`: `A840410000000107`); pendente obter ou gravar `AppKey` via serial (ver [sensor-lwl02.md](sensor-lwl02.md)).
+- **LWL02:** ✅ Cadastrado na aplicação `enebras-teste1` (`lwl02-01`, `AU915 FSB2`, `LoRaWAN 1.0.3`, `AT+CFREQBANDMASK=0002`), enviando para TTN → TagoIO.
 
 ### Checklist
 
 - [x] Cadastrar gateway `enebras-e870-01` no TTN (`AU915 FSB2`).
+- [x] Validar 8 canais de uplink (`916,8–918,2 MHz`) no gateway.
 - [x] Cadastrar **LHT52** (`OTAA`, `AU915 FSB2`, `LoRaWAN 1.0.3`, `DevEUI`: `A8404116BF63D5EF`, `AppEUI`: `A840410000000100`).
-- [ ] Cadastrar **LWL02** (`OTAA`, `AU915 FSB2`, `LoRaWAN 1.0.3`, `DevEUI`: `A84041A191633BF6`, `JoinEUI`: `A840410000000107`, `AppKey` via serial).
-- [ ] Corrigir downlink no TTN informando ganho de antena = `3 dBi` (ver [01-gateway-e870.md](01-gateway-e870.md#downlink)).
-- [ ] Validar 8 canais de uplink (`916,8–918,2 MHz`) em `settings.frequency` no Live data.
+- [x] Cadastrar **LWL02** (`OTAA`, `AU915 FSB2`, `LoRaWAN 1.0.3`, `DevEUI`: `A84041A191633BF6`, `JoinEUI`: `A840410000000107`, aplicação `enebras-teste1` / `lwl02-01`).
+- [ ] Corrigir downlink no TTN informando ganho de antena = `3 dBi` em `eu1` (ver [01-gateway-e870.md](01-gateway-e870.md#downlink)).
 
 Decoders oficiais Dragino disponíveis em [`../decoders/`](../decoders/README.md).
 
@@ -20,18 +20,9 @@ Decoders oficiais Dragino disponíveis em [`../decoders/`](../decoders/README.md
 
 ## 2. TagoIO
 
-- [x] Integração TTN → **TagoIO** funcionando para o **LHT52**.
-- [ ] Instalar o **widget v2** no TagoIO.
-- [ ] Incluir o **LWL02** após concluir o join com `AppKey`.
-
-Se o TagoIO receber payload bruto em hexadecimal (sem decoder no TTN), usar os scripts em [`../decoders/tagoio/`](../decoders/tagoio/).
-
-Variáveis esperadas no dashboard:
-- **Temperatura** (`tempc_sht` / `TempC_SHT` em °C)
-- **Umidade** (`hum_sht` / `Hum_SHT` em %)
-- **Vazamento** (`water_leak_status` / `WATER_LEAK_STATUS`: 1/0)
-- **Bateria** (`bat_mv` / `BAT_V`)
-- **Última comunicação** (timestamp do uplink)
+- [x] Integração TTN → **TagoIO** funcionando para **LHT52** (`6b1b287585afd3000cc430d3`) e **LWL02** (`6b2183067d50dc000ba1131e`).
+- [x] O conector Dragino do TagoIO decodifica o **LWL02** automaticamente (não precisa de payload parser).
+- [ ] Subir o painel padrão Enebras v4 (ver [dashboard-tagoio.md](dashboard-tagoio.md)) e criar Action de e-mail quando `water_leak_status` = `1`.
 
 ---
 

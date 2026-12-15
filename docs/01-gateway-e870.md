@@ -6,13 +6,13 @@
 |---|---|
 | Modelo | `E870-L915LG11-S` |
 | ID no TTN | `enebras-e870-01` (`eu1.cloud.thethings.network`) |
+| IMEI (módulo 4G) | `866936073743344` |
 | Faixa | 915 MHz (plano **AU915**, sub-banda 2 / canais 8–15) |
 | Alimentação | 8–28 V DC, bornes `V+` / `V−` (medido na bancada: **12 V**) |
-| Internet | Wi-Fi da empresa (em funcionamento), Ethernet WAN ou **chip 4G** (slot SIM, sem sinal no momento) |
+| Internet | Wi-Fi da empresa (em funcionamento), Ethernet WAN ou **chip 4G** (em investigação, ver [gateway-4g.md](gateway-4g.md)) |
 | IP local | Obtido via DHCP na Wi-Fi (ex.: `.31` em 14/12; muda após reboot) |
 | Login web | `(guardado fora do repositório — pedir ao responsável)` |
 | Firmware observado | `v2.4-Router-trsw-knup` |
-| LEDs | `PWR` (energia) · `SYS` · `NET` (internet) · `LINK` (servidor) · `TXD/RXD` (pacotes) |
 | Botão `Reload` | Reset de fábrica. **Não usar sem autorização do time** |
 
 > **Regra de hardware:** nunca energizar o gateway sem a(s) antena(s) conectada(s).
@@ -24,26 +24,16 @@
 | Parâmetro | Valor |
 |---|---|
 | Uplink internet | Wi-Fi da empresa (sem cabo) |
-| 4G (Vivo IoT) | ❌ Sem sinal; pendente confirmar bandas LTE com a EBYTE |
+| 4G | ❌ Sem sinal (`CSQ = 0`); em investigação, ver [gateway-4g.md](gateway-4g.md) |
 | Plano LoRaWAN | **AU915**, sub-banda 2 (canais 8–15) |
-| Center frequency 1 / 2 | `917100000` / `917900000`. ⚠️ Valor de Center frequency 1 em verificação, ver "Canais recebidos" |
+| Center frequency 1 / 2 | `917100000` / `917900000` ✅ confirmado: uplinks chegando também em 917,2 e 917,4 MHz |
 | Packet Forwarder | TTN (`eu1.cloud.thethings.network`), porta UDP `1700` |
 
 ---
 
-## Canais recebidos (problema aberto)
+## Canais recebidos (resolvido em 15/12)
 
-A sub-banda 2 do AU915 tem 8 canais de uplink: 916,8 · 917,0 · 917,2 · 917,4 · 917,6 · 917,8 · 918,0 · 918,2 MHz.
-
-Em 14/12, a análise dos exports do TTN mostrou que o gateway **só recebe 917,6 a 918,2 MHz**. Nenhum pacote foi recebido nos 4 canais de baixo, nem com o sensor ao lado do gateway (RSSI −56 dBm).
-
-- Com Center frequency 2 = 917,9 MHz, o rádio 2 cobre 917,6–918,2 (offsets de ±100 e ±300 kHz). ✅
-- Com Center frequency 1 = 917,2 MHz, o rádio 1 escuta 100 kHz fora dos canais certos. ❌
-- Testado: Center frequency 1 = `917100000` → Save → Reboot. Depois do reboot **continuaram chegando só os canais de cima**. É preciso confirmar se o valor foi salvo e se existem campos de offset/IF por canal.
-
-**Como verificar:** no TTN, Gateway → Live data → uplinks → campo `settings.frequency`. Os 8 valores precisam aparecer.
-
-**Contorno em uso:** sensor com frequência fixa (`AT+CHS`), ver [sensor-lht52.md](sensor-lht52.md).
+Com Center frequency 1 = `917100000`, o gateway passou a receber os canais de baixo da sub-banda 2 (917,2 e 917,4 MHz confirmados pelos envios do LWL02). A frequência fixa no LHT52 (`AT+CHS`) pode ser removida.
 
 ## Como achar o IP local do gateway (Wi-Fi, sem instalar nada)
 
@@ -73,3 +63,22 @@ O IP que responder **200** é o gateway. Em 14/12 foi `.31`, mas **o IP muda dep
 
   A chave de API é criada no console do TTN com o direito "View and edit gateway information" (criar, usar e apagar em seguida). Depois do comando, reiniciar o gateway.
 - Status: ainda não aplicado. Em 14/12 foi observado um downlink com `txok: 1`.
+- Tentativas de 15/12:
+  - URL `eu1` → `invalid token` (chave copiada errada).
+  - URL `nam1` → `404 route not found`: **o cadastro de gateways fica só no `eu1`**, usar sempre `eu1`.
+  - Conferir a chave antes: `$key.Length` (~100) e `$key.Substring(0,6)` (`NNSXS.`).
+
+## LEDs (manual EBYTE)
+
+| LED | Significado |
+|---|---|
+| PWR | Aceso = alimentado |
+| SYS | Aceso = sistema ok |
+| NET | Fixo = Ethernet · pisca lento (500 ms) = Wi-Fi STA · pisca rápido (100 ms) = 4G · muito lento (2 s) = AP sem rede |
+| LINK | Aceso = conectado ao servidor |
+| TXD / RXD | Envio / recepção de dados |
+
+## Acesso local
+
+- Só a página web (porta 80). **Não há SSH nem Telnet** (portas 22, 23 e 2222 fechadas).
+- O IP muda após reboot (DHCP). A página fica lenta se a Wi-Fi estiver fraca na posição do gateway.

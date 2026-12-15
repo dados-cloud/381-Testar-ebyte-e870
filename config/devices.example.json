@@ -1,5 +1,5 @@
 {
-  "_aviso": "NUNCA preencha AppKey ou chaves de API neste arquivo versionado. Copie para config/devices.local.json (ignorado pelo .gitignore).",
+  "_aviso": "NUNCA preencha AppKey, senhas, tokens, chaves de API, ICCID/IMSI ou IP público neste arquivo versionado. Copie para config/devices.local.json (ignorado pelo .gitignore).",
   "region": "AU915",
   "subBand": 2,
   "channels": "8-15",
@@ -9,18 +9,20 @@
   "gateway": {
     "model": "EBYTE E870-L915LG11-S",
     "ttnGatewayId": "enebras-e870-01",
+    "imei": "866936073743344",
     "firmware": "v2.4-Router-trsw-knup",
     "networkMode": "Wi-Fi (DHCP)",
+    "antennas": {
+      "lora": "TX915-XPL-100",
+      "cellular4g": "TX4G-XPL17-150"
+    },
     "packetForwarderPort": 1700,
     "centerFrequency1Hz": 917100000,
     "centerFrequency2Hz": 917900000,
+    "eightChannelsConfirmed": true,
     "antennaGainDbiTtn": 3,
     "cellular": {
-      "carrierTest": "Vivo IoT",
-      "apn": "",
-      "username": "",
-      "password": "",
-      "status": "sem sinal (pendente confirmar bandas LTE com a EBYTE)"
+      "status": "CSQ 0 (em investigação; próximo teste: chip IoT Vivo com APN zap.vivo.com.br ou smart.m2m.vivo.com.br)"
     }
   },
   "devices": [
@@ -30,15 +32,19 @@
       "serialNumber": "HT526542831",
       "devEUI": "A8404116BF63D5EF",
       "appEUI": "A840410000000100",
-      "appKey": "(guardado fora do repositório — pedir ao responsável)"
+      "appKey": "(guardado fora do repositório — pedir ao responsável)",
+      "tagoioDeviceId": "6b1b287585afd3000cc430d3"
     },
     {
       "name": "enebras-lwl02-vazamento",
       "model": "Dragino LWL02",
       "serialNumber": "WL026503414",
+      "ttnApplication": "enebras-teste1",
+      "ttnDeviceId": "lwl02-01",
       "devEUI": "A84041A191633BF6",
       "appEUI": "A840410000000107",
-      "appKey": "(guardado fora do repositório — pedir ao responsável)"
+      "appKey": "(guardado fora do repositório — pedir ao responsável)",
+      "tagoioDeviceId": "6b2183067d50dc000ba1131e"
     }
   ]
 }

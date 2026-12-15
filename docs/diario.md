@@ -11,6 +11,11 @@
 | 14/12/2026 | `Center frequency 1` alterada para `917100000` + Save + Reboot | Após reboot continuaram chegando apenas os 4 canais superiores (em verificação) |
 | 14/12/2026 | Contorno no LHT52 (`AT+CHS=918200000`, `AT+TDC=120000`, `ATZ`) | Estabilizou no ponto distante; buracos de vários minutos desapareceram |
 | 14/12/2026 | LWL02 detectado via *join request* às 18:29 (RSSI −38 dBm, 917,6 MHz) | Confirmados `DevEUI` `A84041A191633BF6` e `JoinEUI` `A840410000000107`; leitura serial da `AppKey` em andamento |
+| 15/12/2026 | Acesso serial ao LWL02 validado a **115200 baud** + RESET + `123456` | Comandos `AT+C...` funcionando; configurado `AT+CFREQBANDMASK=0002` (sub-banda 2) e cadastrado no TTN (`enebras-teste1` / `lwl02-01`) |
+| 15/12/2026 | Testes de detecção do LWL02 + integração ao TagoIO | Água de filtro não detecta (baixa condutividade); metal e água da torneira detectam (`1` às 14:47, `0` às 14:48); conector Dragino do TagoIO decodifica automaticamente |
+| 15/12/2026 | Verificação dos canais recebidos pelo gateway E870 | Confirmados uplinks do LWL02 em `917,2` e `917,4 MHz` (`Center frequency 1 = 917100000` funcionando para os 8 canais) |
+| 15/12/2026 | Investigação do 4G do E870 (IMEI `866936073743344`) | Chip lido, mas `CSQ = 0`; IMEI sem restrição no Celular Legal (Anatel); descartadas bandas LTE, antena externa e firmware |
+| 15/12/2026 | Tentativa de ajustar ganho de antena (downlink) no TTN via API | `eu1` retornou `invalid token` e `nam1` retornou `404` (gateways ficam em `eu1`); pendente refazer chave em `eu1` |
 
 ---
 
