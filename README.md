@@ -1,8 +1,18 @@
 # Projeto LoRaWAN – Enebras
 
-Integração de dois sensores Dragino (**LHT52** de temperatura/umidade e **LWL02** de vazamento de água) a um gateway LoRaWAN **EBYTE E870-L915LG11-S**, com envio dos dados para um Network Server e, se solicitado, para o **TagoIO**.
+Integração de dois sensores Dragino (**LHT52** de temperatura/umidade e **LWL02** de vazamento de água) a um gateway LoRaWAN **EBYTE E870-L915LG11-S**, com envio dos dados para o **The Things Network (TTN)** e visualização no **TagoIO**.
 
-> **Status em 09/12/2026:** o gateway está energizado (12 V) e responde na rede local (`192.168.10.1`), porém o login na página web está **bloqueado** porque a senha padrão `root` foi recusada.
+## Status (14/12/2026, fim do expediente)
+
+| Item | Situação |
+|---|---|
+| Gateway E870 na Wi-Fi da empresa (sem cabo) | ✅ Funcionando |
+| LHT52 → TTN → TagoIO | ✅ Funcionando |
+| LHT52 estável no ponto distante | ✅ Com frequência fixa em 918,2 MHz (contorno) |
+| Gateway escutando os 8 canais da sub-banda 2 | ❌ Só escuta 4 (917,6–918,2 MHz). Em investigação |
+| Downlink | ⚠️ Instável (potência pedida acima da suportada). Correção pendente |
+| LWL02 (water leak) | ⏳ Faz join, mas falta a AppKey. Acesso serial em andamento |
+| 4G do gateway | ❌ Sem sinal. Pendente |
 
 ---
 
@@ -10,14 +20,14 @@ Integração de dois sensores Dragino (**LHT52** de temperatura/umidade e **LWL0
 
 ```text
 [LWL02 vazamento] ──┐
-                    ├─ rádio LoRa AU915 (sub-banda 2) ─► [Gateway E870] ─► 4G (SIM) ou Ethernet ─► [Network Server] ─► [TagoIO / dashboard]
+                    ├─ rádio LoRa AU915 (sub-banda 2) ─► [Gateway E870] ─► Wi-Fi (ou 4G pendente) ─► [TTN (eu1)] ─► [TagoIO / dashboard]
 [LHT52 temp/umid] ──┘
 ```
 
-- **Sensores (LHT52 e LWL02):** não se comunicam entre si; transmitem direto para o gateway em **AU915**.
-- **Gateway (EBYTE E870):** não lê sensores; apenas encaminha pacotes LoRa via *Packet Forwarder* (porta típica UDP `1700`) para a internet.
-- **Network Server:** valida o *Join* (OTAA), descriptografa os uplinks e entrega os dados para a aplicação.
-- **TagoIO:** decodifica/exibe os dados em dashboard (se solicitado pelo time).
+- **Sensores (LHT52 e LWL02):** não se comunicam entre si; transmitem direto para o gateway em **AU915 (sub-banda 2 / FSB2)**.
+- **Gateway (EBYTE E870):** encaminha pacotes LoRa via *Packet Forwarder* (porta típica UDP `1700`) para o TTN (`enebras-e870-01`).
+- **Network Server (TTN):** valida o *Join* (OTAA), descriptografa os uplinks e encaminha para a aplicação.
+- **TagoIO:** recebe os dados e exibe no dashboard.
 
 ---
 
@@ -25,65 +35,34 @@ Integração de dois sensores Dragino (**LHT52** de temperatura/umidade e **LWL0
 
 | Papel | Modelo | Identificadores / Notas |
 |---|---|---|
-| Gateway LoRaWAN | **EBYTE E870-L915LG11-S** | 915 MHz (AU915), FW `v2.4-Router-trsw-knup`, IP `192.168.10.1`, 8–28 V DC (medido 12 V) |
+| Gateway LoRaWAN | **EBYTE E870-L915LG11-S** | 915 MHz (AU915), FW `v2.4-Router-trsw-knup`, Wi-Fi DHCP, TTN `enebras-e870-01` |
 | Sensor temp./umidade | **Dragino LHT52** | AU915, DevEUI `A8404116BF63D5EF`, AppEUI `A840410000000100`, SN `HT526542831` |
-| Sensor de vazamento | **Dragino LWL02** | AU915, DevEUI `A84041A191633BF6`, SN `WL026503414`, AppEUI/AppKey na caixa |
+| Sensor de vazamento | **Dragino LWL02** | AU915, DevEUI `A84041A191633BF6`, JoinEUI `A840410000000107`, SN `WL026503414` |
 | Rádio ponto a ponto (fora do fluxo) | **EBYTE E220-900T30S** | UART 30 dBm — **não é LoRaWAN**; tem fio laranja soldado a confirmar |
 
-> **Atenção:** a **AppKey** fica apenas na etiqueta da caixa. **Nunca** registrar em commits, documentos, prints ou grupos.
+> **Atenção:** `AppKey`, senhas web/Wi-Fi, token do TagoIO e chaves de API do TTN ficam `(guardado fora do repositório — pedir ao responsável)`.
 
 ---
 
-## 3. Estrutura do repositório
+## 3. Documentos
 
-- [docs/01-gateway-e870.md](docs/01-gateway-e870.md) — Configuração alvo, LEDs, 4G/Ethernet e diagnóstico do EBYTE E870.
-- [docs/02-sensores-dragino.md](docs/02-sensores-dragino.md) — Cadastro OTAA, avisos de hardware (porta USB-C do LHT52) e ativação.
-- [docs/03-network-server-tagoio.md](docs/03-network-server-tagoio.md) — Checklist do Network Server, TagoIO e solução de problemas comuns.
-- [docs/04-bancada-e-seguranca.md](docs/04-bancada-e-seguranca.md) — Cuidados elétricos, segurança de chaves, E220-900T30S, Buck LM2596 e conectores.
-- [docs/diario.md](docs/diario.md) — Diário cronológico de testes em bancada e campo.
-- [config/devices.example.json](config/devices.example.json) — Modelo de referência dos dispositivos (sem `AppKey` real).
-- [decoders/](decoders/README.md) — Decoders oficiais Dragino (TTN / ChirpStack v4) e parsers prontos para TagoIO.
-- [scripts/test-decoder.mjs](scripts/test-decoder.mjs) — Utilitário CLI para decodificar payloads hexadecimais localmente.
-- [tests/decoders.test.js](tests/decoders.test.js) — Testes automatizados dos decoders.
-
----
-
-## 4. Checklist geral
-
-### Gateway
-- [ ] Login na página web (`192.168.10.1`)
-- [ ] 4G: ativar, **APN vazio, sem usuário/senha** (funcionou com o chip Vivo IoT no teste)
-- [ ] LoRaWAN: região **AU915**, **sub-banda 2 (canais 8–15)**
-- [ ] Packet forwarder apontando para o network server (porta típica **1700**)
-- [ ] LEDs `NET` e `LINK` acesos; gateway "online" no servidor
-
-### Network server
-- [ ] Criar aplicação (ex.: `enebras-teste`)
-- [ ] Cadastrar **LHT52**: OTAA, AU915 sub-banda 2, LoRaWAN 1.0.3, DevEUI/AppEUI/AppKey
-- [ ] Cadastrar **LWL02**: idem, com as chaves da caixa dele
-- [ ] Instalar decoders Dragino (`LHT52` e `LWL02`)
-
-### Sensores
-- [ ] Ativar pelo botão (tempo conforme o manual de cada modelo)
-- [ ] Confirmar **Join request → Join accept** no servidor
-- [ ] Confirmar uplinks com valores decodificados
-
-### Plataforma (se pedido)
-- [ ] Integração network server → **TagoIO**
-- [ ] Dashboard: temperatura, umidade, vazamento (sim/não), bateria, última comunicação
+- [docs/01-gateway-e870.md](docs/01-gateway-e870.md) — configuração aplicada, diagnóstico dos canais recebidos, descoberta de IP via Wi-Fi e downlink no TTN.
+- [docs/02-sensores-dragino.md](docs/02-sensores-dragino.md) — visão geral dos sensores Dragino (OTAA 1.0.3, AU915 FSB2 e segurança de chaves).
+- [docs/sensor-lht52.md](docs/sensor-lht52.md) — Dragino LHT52 (identificação, porta USB-C externa, parâmetros de alcance e contorno com frequência fixa).
+- [docs/sensor-lwl02.md](docs/sensor-lwl02.md) — sensor de vazamento de água (pinagem, acesso serial, cadastro).
+- [docs/teste-alcance.md](docs/teste-alcance.md) — diagnóstico das perdas de pacotes a partir dos exports do TTN.
+- [docs/troubleshooting.md](docs/troubleshooting.md) — sintomas observados, causas e ações recomendadas.
+- [docs/pendencias.md](docs/pendencias.md) — lista priorizada de pendências técnicas.
+- [docs/03-network-server-tagoio.md](docs/03-network-server-tagoio.md) — checklist do TTN e integração com TagoIO.
+- [docs/04-bancada-e-seguranca.md](docs/04-bancada-e-seguranca.md) — cuidados elétricos, E220-900T30S, Buck LM2596 e conectores.
+- [docs/diario.md](docs/diario.md) — diário cronológico de bancada e campo.
+- [CHANGELOG.md](CHANGELOG.md) — histórico de atualizações do projeto.
+- [config/devices.example.json](config/devices.example.json) — modelo de referência dos dispositivos (sem segredos).
+- [decoders/](decoders/README.md) — decoders oficiais Dragino (TTN / ChirpStack v4) e parsers prontos para TagoIO.
 
 ---
 
-## 5. Pendências com o time
-
-1. **Senha do gateway**, ou autorização para reset de fábrica (botão `Reload`).
-2. **Qual network server** a Enebras usa (TTN, ChirpStack, servidor próprio do gateway ou outro).
-3. Destino final dos dados: **TagoIO** ou outra plataforma?
-4. Função do **E220-900T30S** e do fio laranja soldado nele.
-
----
-
-## 6. Testes locais dos decoders (Node.js)
+## 4. Testes locais dos decoders (Node.js)
 
 Requer Node.js (testado na versão 22):
 

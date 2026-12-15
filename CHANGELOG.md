@@ -1,0 +1,21 @@
+# Changelog
+
+## [2026-12-14b] – LoRaWAN
+### Adicionado
+- `sensor-lwl02.md`: identificação, pinagem do conector serial, ligação e procedimento AT.
+- Diagnóstico de canais em `teste-alcance.md` e `01-gateway-e870.md`.
+- Procedimento para achar o IP do gateway sem instalar nada (`ping` + `arp` + `curl`).
+
+### Alterado
+- LHT52: frequência fixa em 918,2 MHz (`AT+CHS`) e envio a cada 2 min.
+- Gateway: Center frequency 1 alterada para `917100000` (em verificação).
+
+### Corrigido
+- Perda de pacotes do LHT52: causa identificada (o gateway escuta só 4 de 8 canais). Contornada com frequência fixa.
+
+### Pendente
+- Correção definitiva da frequência do gateway, AppKey do LWL02, downlink, 4G.
+
+## [2026-12-09] – Estrutura inicial
+### Adicionado
+- Estrutura inicial do repositório, decoders oficiais Dragino (`LHT52` e `LWL02`), parsers TagoIO, testes unitários (`npm test`) e documentação de bancada.

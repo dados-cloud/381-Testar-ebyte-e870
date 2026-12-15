@@ -1,20 +1,26 @@
 {
-  "_aviso": "NUNCA preencha AppKey neste arquivo versionado. Copie para config/devices.local.json (ignorado pelo .gitignore).",
+  "_aviso": "NUNCA preencha AppKey ou chaves de API neste arquivo versionado. Copie para config/devices.local.json (ignorado pelo .gitignore).",
   "region": "AU915",
   "subBand": 2,
   "channels": "8-15",
   "lorawanVersion": "1.0.3",
   "activation": "OTAA",
+  "networkServer": "TTN (eu1.cloud.thethings.network)",
   "gateway": {
     "model": "EBYTE E870-L915LG11-S",
+    "ttnGatewayId": "enebras-e870-01",
     "firmware": "v2.4-Router-trsw-knup",
-    "localIp": "192.168.10.1",
+    "networkMode": "Wi-Fi (DHCP)",
     "packetForwarderPort": 1700,
+    "centerFrequency1Hz": 917100000,
+    "centerFrequency2Hz": 917900000,
+    "antennaGainDbiTtn": 3,
     "cellular": {
       "carrierTest": "Vivo IoT",
       "apn": "",
       "username": "",
-      "password": ""
+      "password": "",
+      "status": "sem sinal (pendente confirmar bandas LTE com a EBYTE)"
     }
   },
   "devices": [
@@ -24,15 +30,15 @@
       "serialNumber": "HT526542831",
       "devEUI": "A8404116BF63D5EF",
       "appEUI": "A840410000000100",
-      "appKey": "<PREENCHER_DA_ETIQUETA_NAO_COMMITAR>"
+      "appKey": "(guardado fora do repositório — pedir ao responsável)"
     },
     {
       "name": "enebras-lwl02-vazamento",
       "model": "Dragino LWL02",
       "serialNumber": "WL026503414",
       "devEUI": "A84041A191633BF6",
-      "appEUI": "<PREENCHER_DA_ETIQUETA_DA_CAIXA>",
-      "appKey": "<PREENCHER_DA_ETIQUETA_NAO_COMMITAR>"
+      "appEUI": "A840410000000107",
+      "appKey": "(guardado fora do repositório — pedir ao responsável)"
     }
   ]
 }

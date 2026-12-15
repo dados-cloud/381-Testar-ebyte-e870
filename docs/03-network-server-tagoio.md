@@ -1,51 +1,40 @@
-# Network Server e TagoIO
+# Network Server (TTN) e TagoIO
 
-## 1. Network Server (pendente confirmar com o time)
+## 1. The Things Network (TTN)
 
-Confirmar qual servidor a Enebras utiliza (ex.: **The Things Network / TTS**, **ChirpStack** ou servidor próprio do gateway) e seguir o checklist:
+- **Gateway cadastrado:** `enebras-e870-01` (`eu1.cloud.thethings.network`), plano **AU915 FSB2**.
+- **LHT52:** ✅ Cadastrado e enviando uplinks para TTN → TagoIO.
+- **LWL02:** ⏳ Fazendo *join request* (`DevEUI`: `A84041A191633BF6`, `JoinEUI`: `A840410000000107`); pendente obter ou gravar `AppKey` via serial (ver [sensor-lwl02.md](sensor-lwl02.md)).
 
-- [ ] Cadastrar o gateway **EBYTE E870-L915LG11-S** usando o Gateway EUI e plano **AU915 (sub-banda 2 / canais 8–15)**.
-- [ ] Confirmar gateway com status **Online / Connected**.
-- [ ] Criar aplicação (ex.: `enebras-teste`).
-- [ ] Cadastrar **LHT52**:
-  - Ativação: **OTAA**
-  - Plano: **AU915 sub-banda 2**
-  - Versão: **LoRaWAN 1.0.3**
-  - `DevEUI`: `A8404116BF63D5EF`
-  - `AppEUI`: `A840410000000100`
-  - `AppKey`: etiqueta da caixa
-- [ ] Cadastrar **LWL02**:
-  - Ativação: **OTAA**
-  - Plano: **AU915 sub-banda 2**
-  - Versão: **LoRaWAN 1.0.3**
-  - `DevEUI`: `A84041A191633BF6`
-  - `AppEUI` / `AppKey`: etiqueta da caixa
-- [ ] Configurar os decoders oficiais Dragino disponíveis em [`../decoders/`](../decoders/README.md).
-- [ ] Validar `Join request → Join accept` e uplinks decodificados.
+### Checklist
+
+- [x] Cadastrar gateway `enebras-e870-01` no TTN (`AU915 FSB2`).
+- [x] Cadastrar **LHT52** (`OTAA`, `AU915 FSB2`, `LoRaWAN 1.0.3`, `DevEUI`: `A8404116BF63D5EF`, `AppEUI`: `A840410000000100`).
+- [ ] Cadastrar **LWL02** (`OTAA`, `AU915 FSB2`, `LoRaWAN 1.0.3`, `DevEUI`: `A84041A191633BF6`, `JoinEUI`: `A840410000000107`, `AppKey` via serial).
+- [ ] Corrigir downlink no TTN informando ganho de antena = `3 dBi` (ver [01-gateway-e870.md](01-gateway-e870.md#downlink)).
+- [ ] Validar 8 canais de uplink (`916,8–918,2 MHz`) em `settings.frequency` no Live data.
+
+Decoders oficiais Dragino disponíveis em [`../decoders/`](../decoders/README.md).
 
 ---
 
-## 2. TagoIO (se solicitado)
+## 2. TagoIO
 
-- [ ] Confirmar com o time se o destino final é o **TagoIO** ou outra plataforma.
-- [ ] Configurar integração (Webhook / Connector) entre o Network Server e o TagoIO.
-- [ ] Se o TagoIO receber o payload bruto em hexadecimal (sem passar pelo decoder do Network Server), aplicar os scripts em [`../decoders/tagoio/`](../decoders/tagoio/).
-- [ ] Montar dashboard com:
-  - **Temperatura** (`temp_sht` / `TempC_SHT` em °C)
-  - **Umidade** (`hum_sht` / `Hum_SHT` em %)
-  - **Vazamento** (`water_leak` / `WATER_LEAK_STATUS`: sim/não)
-  - **Bateria** (`battery_v` / `Bat_mV` ou `BAT_V`)
-  - **Última comunicação** (timestamp do uplink)
+- [x] Integração TTN → **TagoIO** funcionando para o **LHT52**.
+- [ ] Instalar o **widget v2** no TagoIO.
+- [ ] Incluir o **LWL02** após concluir o join com `AppKey`.
+
+Se o TagoIO receber payload bruto em hexadecimal (sem decoder no TTN), usar os scripts em [`../decoders/tagoio/`](../decoders/tagoio/).
+
+Variáveis esperadas no dashboard:
+- **Temperatura** (`tempc_sht` / `TempC_SHT` em °C)
+- **Umidade** (`hum_sht` / `Hum_SHT` em %)
+- **Vazamento** (`water_leak_status` / `WATER_LEAK_STATUS`: 1/0)
+- **Bateria** (`bat_mv` / `BAT_V`)
+- **Última comunicação** (timestamp do uplink)
 
 ---
 
-## 3. Problemas comuns
+## 3. Troubleshooting
 
-| Sintoma | Causa provável | Ação |
-|---|---|---|
-| Sensor não faz join | Sub-banda diferente entre sensor e gateway | Igualar ambos para **AU915 sub-banda 2 (canais 8–15)** |
-| Sensor não faz join | `AppKey` / `AppEUI` digitados errado | Conferir sem espaços, em hexadecimal (atenção à ordem MSB) |
-| Gateway sem internet | APN errado no 4G | Configurar APN vazio, sem usuário/senha (ou APN da operadora) |
-| Gateway offline no servidor | Endereço ou porta errados | Conferir Packet Forwarder (porta `1700`) e Gateway EUI |
-| Dados em hexadecimal no painel | Falta decoder | Instalar o decoder Dragino correspondente ao modelo (`LHT52` / `LWL02`) |
-| Login web recusado (`192.168.10.1`) | Senha alterada | Pedir ao time; não usar botão `Reload` sem autorização |
+Consulte a tabela completa de sintomas, causas e ações em [troubleshooting.md](troubleshooting.md).
