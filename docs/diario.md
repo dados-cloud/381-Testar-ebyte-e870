@@ -16,6 +16,10 @@
 | 15/12/2026 | Verificação dos canais recebidos pelo gateway E870 | Confirmados uplinks do LWL02 em `917,2` e `917,4 MHz` (`Center frequency 1 = 917100000` funcionando para os 8 canais) |
 | 15/12/2026 | Investigação do 4G do E870 (IMEI `866936073743344`) | Chip lido, mas `CSQ = 0`; IMEI sem restrição no Celular Legal (Anatel); descartadas bandas LTE, antena externa e firmware |
 | 15/12/2026 | Tentativa de ajustar ganho de antena (downlink) no TTN via API | `eu1` retornou `invalid token` e `nam1` retornou `404` (gateways ficam em `eu1`); pendente refazer chave em `eu1` |
+| 16/12/2026 | Teste de controle do 4G pela internet móvel do celular (Wi-Fi STA, Vivo) | Funcionou — TTN conectado por IP de operadora móvel; defeito isolado no módulo 4G interno |
+| 16/12/2026 | Teste do chip IoT da Vivo e operação somente 4G (> 15 min) | Chip lido, `CSQ = 0` e operadora vazia; NET pisca a cada 2 s; TTN `connection_expired` |
+| 16/12/2026 | Checagem do catálogo EBYTE + contato aberto com suporte | Tabela EBYTE lista `E870-L915LG12-S` (sem 4G, 132,2 g) vs `LG11` (com 4G, 137,5 g); confirmar etiqueta e aguardar retorno da EBYTE |
+| 16/12/2026 | Verificação de configuração do gateway e documentação serial LHT52 | Bug do `Time zone = 253` voltou (corrigir para `0`); serial do LHT52 corrigida para **115200 baud** via adaptador **AS-02** |
 
 ---
 

@@ -15,7 +15,16 @@
 | Cima | VDD | (sem rótulo) | DIO |
 | Baixo | **GND** | **TX** | **RX** |
 
-Ligação (sem solda): GND→GND · RX do TTL→TX · TX do TTL→RX · VCC do TTL **não ligar** (sensor com pilhas).
+| Fio | USB-TTL | LWL02 |
+|---|---|---|
+| Preto | GND | GND |
+| Amarelo | TXD | RX |
+| Verde | RXD | TX |
+| — | 3V3 e 5V | não ligar (VDD livre, pilhas alimentam) |
+
+Ligação sem solda (jumpers macho-macho direto nos furos).
+
+> Ilustração 3D esperada em [docs/img/ligacao_lwl02_3d.png](img/README.md).
 
 ## Acesso AT
 - **Baud 115200** (não 9600), final de linha CR+LF.

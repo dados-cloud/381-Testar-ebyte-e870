@@ -2,6 +2,9 @@
 
 | Sintoma | Causa provável | Ação |
 |---|---|---|
+| Time zone volta para 253 | Campo 0–255 grava −3 como 253 | Gravar `0` e conferir após cada salvamento |
+| Serial do LHT52 sem resposta a 9600 | Baud errado | Usar **115200**, pelo adaptador AS-02 (`GND→GND`, `RXD→D+`, `TXD→A11`) |
+| 4G com CSQ 0 e operadora vazia com qualquer chip | Módulo 4G interno (ou versão sem 4G) | Ver [gateway-4g.md](gateway-4g.md); usar Wi-Fi |
 | Perda de ~50–60 % e buracos de minutos, mesmo perto do gateway | O gateway só escuta 917,6–918,2 MHz (Center frequency 1 errado) | Contorno: `AT+CHS=918200000` no sensor. Definitivo: corrigir Center frequency 1 para `917100000` (resolvido em 15/12) |
 | Página do gateway não abre depois do reboot | O IP mudou (DHCP) | Repetir a varredura `ping` + `arp` + `curl` (ver [01-gateway-e870.md](01-gateway-e870.md)). Pedir reserva de IP à TI |
 | `curl` não acha o gateway pelo `<title>` | A página do gateway não tem título | Testar pelo código HTTP (`-w "%{http_code}"`) |
@@ -12,7 +15,6 @@
 | LWL02 não detecta água | Água de filtro conduz pouco | Testar com metal ou água da torneira |
 | API do TTN: `404 route not found` | URL `nam1` | Usar `eu1` para gateways |
 | Página do gateway "trava" ou mostra campos em branco | Wi-Fi fraca no gateway (ping > 100 ms) | Esperar carregar; aproximar o gateway do roteador para configurar |
-| 4G: chip lido, CSQ 0 | Em investigação | Ver [gateway-4g.md](gateway-4g.md) |
 | Sensor não faz join | Sub-banda diferente entre sensor e gateway | Igualar ambos para **AU915 sub-banda 2 (canais 8–15)** |
 | Sensor não faz join | `AppKey` / `JoinEUI` digitados errado | Conferir sem espaços, em hexadecimal (atenção à ordem MSB) |
 | Gateway offline no servidor | Endereço ou porta errados | Conferir Packet Forwarder (porta `1700`) e Gateway EUI |

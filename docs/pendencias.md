@@ -1,14 +1,10 @@
 # Pendências
 
-## Prioridade alta
-- [ ] 4G: testar o chip IoT da Vivo; se CSQ 0 → inspeção física (com autorização), EBYTE ou roteador 4G externo.
-- [ ] Downlink: refazer a chave de API (eu1) e aplicar ganho de antena 3 dBi.
-
-## Prioridade média
-- [ ] LWL02: confirmar `AT+CCONFIRM=0`.
-- [ ] LHT52: `AT+CHS=0` (gateway já ouve os 8 canais).
-- [ ] TagoIO: subir o painel v4 e criar Action de e-mail quando `water_leak_status` = 1.
-- [ ] Pedir à TI reserva de IP (DHCP) para o gateway.
-
-## Depois dos testes
-- [ ] LHT52: `AT+TDC=1200000` e `AT+SETMAXNBTRANS=3,0`.
+- [ ] Voltar o gateway da Wi-Fi do celular para a `RH Enebras` e conferir `Time zone = 0`
+- [ ] Foto da etiqueta: confirmar `LG11` ou `LG12`
+- [ ] Aguardar resposta da EBYTE
+- [ ] Ganho de antena `3 dBi` no TTN (API no `eu1`) e apagar chaves de API que sobraram
+- [ ] LHT52: `AT+CHS=0`, `AT+TDC=1200000`, `AT+SETMAXNBTRANS=3,0`
+- [ ] LWL02: confirmar `AT+CCONFIRM=0`
+- [ ] Subir painel v4 no TagoIO e criar alerta de vazamento por e-mail
+- [ ] Confirmar na bancada a ligação serial do LHT52 (AS-02)

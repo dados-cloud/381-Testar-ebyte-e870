@@ -9,17 +9,22 @@
 | AppEUI / JoinEUI | `A840410000000100` |
 | AppKey | `(guardado fora do repositório — pedir ao responsável)` |
 | Serial Number (SN) | `HT526542831` |
-| Porta USB-C | **NÃO é USB!** É conector de sensor externo |
+| Porta USB-C | **NÃO é USB padrão!** Conector de sensor externo / serial via AS-02 |
 
-### Cuidado crítico com a porta USB-C
-- **Não ligar um cabo USB comum no notebook pela porta USB-C do LHT52.** Ela é usada para sensor externo, não é uma interface USB padrão.
-- Para comandos **AT**, usar o adaptador **Dragino AS-02 + USB-TTL** conforme manual do fabricante.
+## Acesso serial
+- O LHT52 não tem pinos expostos: a serial sai pela porta USB Type-C, pelo adaptador **AS-02 Program Converter**. (**Não ligar cabo USB comum direto no notebook.**)
+- Ligação (manual Dragino): USB-TTL **GND → GND**, **RXD → D+**, **TXD → A11**. Não ligar 3,3 V (pilhas alimentam).
+- Terminal: **115200 baud**, 8N1, CR+LF.
+- Senha padrão `123456`, depois `ATZ`. Após 5 min sem digitar, pede a senha de novo.
+- Caixa sem parafusos (abre pelo meio). Pilhas: 2 × AAA LR03; trocar perto de 2,1 V.
+
+> Ilustração 3D esperada em [docs/img/ligacao_lht52_3d.png](img/README.md).
 
 ---
 
 ## Frequência fixa (contorno aplicado em 14/12)
 
-Como o gateway só escuta 4 dos 8 canais, o sensor foi travado em um canal que ele recebe:
+Como o gateway só escutava 4 dos 8 canais, o sensor foi travado em um canal que ele recebe:
 
 ```text
 AT+CHS=918200000
@@ -38,7 +43,7 @@ Mantém-se a configuração de alcance: `ADR=0`, `TXP=0`, `DR=2` (SF10), `SETMAX
 
 **Resultado:** funcionou. Os buracos de vários minutos causados pelos canais "surdos" desapareceram.
 
-**Para desfazer** (quando o gateway escutar os 8 canais):
+**Para desfazer** (gateway já escuta os 8 canais desde 15/12):
 
 ```text
 AT+CHS=0

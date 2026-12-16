@@ -4,16 +4,16 @@
 
 | Item | Valor |
 |---|---|
-| Modelo | `E870-L915LG11-S` |
+| Modelo | `E870-L915LG11-S` (confirmar na etiqueta se `LG11` ou `LG12`, ver [gateway-4g.md](gateway-4g.md)) |
 | ID no TTN | `enebras-e870-01` (`eu1.cloud.thethings.network`) |
 | IMEI (módulo 4G) | `866936073743344` |
 | Faixa | 915 MHz (plano **AU915**, sub-banda 2 / canais 8–15) |
 | Alimentação | 8–28 V DC, bornes `V+` / `V−` (medido na bancada: **12 V**) |
-| Internet | Wi-Fi da empresa (em funcionamento), Ethernet WAN ou **chip 4G** (em investigação, ver [gateway-4g.md](gateway-4g.md)) |
+| Internet | Wi-Fi da empresa (em funcionamento), Ethernet WAN ou **chip 4G** (defeito isolado no módulo interno, ver [gateway-4g.md](gateway-4g.md)) |
 | IP local | Obtido via DHCP na Wi-Fi (ex.: `.31` em 14/12; muda após reboot) |
-| Login web | `(guardado fora do repositório — pedir ao responsável)` |
+| Login web / token de sessão | `(guardado fora do repositório — pedir ao responsável)` |
 | Firmware observado | `v2.4-Router-trsw-knup` |
-| Botão `Reload` | Reset de fábrica. **Não usar sem autorização do time** |
+| Botão `Reload` | Ao lado do slot SIM; segurado por **> 5 s** faz reset de fábrica. **Não usar sem autorização do time** |
 
 > **Regra de hardware:** nunca energizar o gateway sem a(s) antena(s) conectada(s).
 
@@ -24,7 +24,8 @@
 | Parâmetro | Valor |
 |---|---|
 | Uplink internet | Wi-Fi da empresa (sem cabo) |
-| 4G | ❌ Sem sinal (`CSQ = 0`); em investigação, ver [gateway-4g.md](gateway-4g.md) |
+| 4G | ❌ `CSQ = 0`, operadora vazia; ver [gateway-4g.md](gateway-4g.md) |
+| Time zone | **`0`, nunca negativo** (em 16/12 voltou para `253` sozinho — conferir após cada *Save config*) |
 | Plano LoRaWAN | **AU915**, sub-banda 2 (canais 8–15) |
 | Center frequency 1 / 2 | `917100000` / `917900000` ✅ confirmado: uplinks chegando também em 917,2 e 917,4 MHz |
 | Packet Forwarder | TTN (`eu1.cloud.thethings.network`), porta UDP `1700` |
@@ -81,4 +82,8 @@ O IP que responder **200** é o gateway. Em 14/12 foi `.31`, mas **o IP muda dep
 ## Acesso local
 
 - Só a página web (porta 80). **Não há SSH nem Telnet** (portas 22, 23 e 2222 fechadas).
+- A rede Wi-Fi **AP** do gateway pode não aparecer no notebook (provável canal 12/13) — usar o celular para conectar.
 - O IP muda após reboot (DHCP). A página fica lenta se a Wi-Fi estiver fraca na posição do gateway.
+- O botão **Reload** ao lado do slot SIM, segurado por **> 5 s**, faz reset de fábrica (**não usar sem autorização**).
+
+> Ilustração 3D esperada em [docs/img/gateway_e870_3d.png](img/README.md) *(Ilustração 3D; a posição dos conectores do gateway é aproximada).*

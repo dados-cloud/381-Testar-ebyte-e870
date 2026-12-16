@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026-12-16] – LoRaWAN
+- 4G: teste de controle pela internet móvel do celular OK; defeito isolado no módulo 4G interno; chip IoT Vivo testado (`CSQ = 0`).
+- 4G: tabela da EBYTE indica `LG11` = com 4G, `LG12` = sem 4G; confirmar etiqueta. Contato aberto com a EBYTE.
+- Gateway: bug do `Time zone = 253` voltou; reforçado na documentação (`Time zone = 0` após cada salvamento).
+- LHT52: corrigido acesso serial (**115200 baud**, adaptador **AS-02**).
+- Docs: pasta `docs/img/` para imagens 3D das ligações e guia para a Base de Conhecimento do Bitrix24 (`docs/guia-bitrix24.md`).
+
 ## [2026-12-15] – LoRaWAN
 ### Adicionado
 - LWL02 funcionando: acesso serial (115200, `AT+C...`), sub-banda 2, cadastro no TTN, testes de detecção.

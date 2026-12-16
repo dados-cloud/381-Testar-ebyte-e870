@@ -1,14 +1,14 @@
 # Gateway E870 — investigação do 4G
 
 ## Situação
-O módulo 4G lê o chip (IMEI, IMSI e ICCID aparecem em Device information → 4G information), mas **CSQ = 0** e "Disconnected". O CSQ é 0 desde o primeiro teste (10/12).
+O módulo 4G lê o chip (IMEI, IMSI e ICCID aparecem em Device information → 4G information), mas **CSQ = 0** e "Disconnected" (operadora vazia). O CSQ é 0 desde o primeiro teste (10/12).
 
 - IMEI do módulo: `866936073743344`
 - Antena 4G: TX4G-XPL17-150 no conector 4G (TX915-XPL-100 no LoRa)
 
 > **Segurança:** ICCID e IMSI não devem ser registrados no repositório (`(guardado fora do repositório — pedir ao responsável)`).
 
-## O que foi testado
+## O que foi testado até 15/12
 | Teste | Resultado |
 |---|---|
 | Chip Vivo comum + APN `zap.vivo.com.br` | Lido, CSQ 0 |
@@ -18,21 +18,27 @@ O módulo 4G lê o chip (IMEI, IMSI e ICCID aparecem em Device information → 4
 | SSH/Telnet para diagnóstico | Indisponível |
 | IMEI no Celular Legal (Anatel) | Sem restrições → não é bloqueio |
 
-## Descartado
-- **Frequências:** o E870-L915LG11-S tem LTE-FDD B1/3/5/7/8/20/28 e TDD B38/40/41, que cobrem Vivo e Claro.
-- **Bloqueio Anatel**, antena externa, posição, firmware desligando o 4G.
+## Testes de 16/12/2026
 
-## Suspeitas (estimativa)
-| Causa | Chance |
+| Teste | Resultado |
 |---|---|
-| Chip Vivo comum (antigo sem 4G ou linha inativa) | ~45% |
-| Hardware: cabinho interno U.FL ou módulo | ~40% |
-| Outros | ~15% |
+| Gateway na internet móvel do celular (Wi-Fi STA no roteador do celular, Vivo) | Funcionou — TTN conectado por IP de operadora móvel |
+| Somente 4G, Wi-Fi desligada, > 15 min | Sem conexão; NET pisca a cada 2 s; TTN `connection_expired` |
+| Chip IoT Vivo (lido pelo gateway) | CSQ 0, operadora vazia |
+
+### Conclusão
+- **Descartados:** IMEI bloqueado (Anatel sem restrição), bandas, cobertura no local, antena, APN, chip (dois chips diferentes, ambos lidos) e firmware/packet forwarder (funcionaram perfeitamente via internet móvel do celular).
+- **Restam:** cabo interno/U.FL da antena 4G, defeito no rádio do módulo, firmware/configuração interna do módulo (só a EBYTE ajusta), ou o equipamento ser a versão sem 4G.
+
+### Ponto aberto: modelo
+A tabela do site da EBYTE só lista **E870-L470LG11-S** com 4G; para 915 MHz lista **E870-L915LG12-S** (**sem 4G**). O padrão sugere `LG11` = com 4G e `LG12` = sem 4G. A etiqueta do nosso equipamento foi anotada como `E870-L915LG11-S` — confirmar na etiqueta com foto de perto.
+- Pesos de referência na tabela EBYTE: **137,5 g** (com 4G) e **132,2 g** (sem 4G).
 
 ## Observação
 Telas do 4G "em branco" com outros chips eram a página web lenta (Wi-Fi fraca), não defeito. Esperar carregar os dados antes de concluir.
 
 ## Próximos passos
-1. Testar o **chip IoT da Vivo** (ativado, 4G): conferir se o ICCID muda e qual o CSQ. APN `zap.vivo.com.br`; se não conectar, `smart.m2m.vivo.com.br`.
-2. Se continuar CSQ 0: inspeção física com autorização (slot, encaixe do módulo, cabinho U.FL) ou suporte EBYTE (`support@cdebyte.com`).
-3. Alternativa imediata: **roteador 4G externo** com o chip IoT e gateway em Wi-Fi STA.
+1. Resposta da EBYTE (`support@cdebyte.com`) sobre modelo, firmware do módulo 4G, diagnóstico e RMA.
+2. Com autorização, abrir a caixa e conferir o cabo da antena 4G no módulo.
+3. Alternativa de produção: roteador 4G externo homologado Anatel (ex.: Teltonika RUT200/RUT901) ligado ao gateway por Wi-Fi ou cabo.
+4. Protótipo: KC868-A2 + A7670SA como roteador 4G → Wi-Fi.
