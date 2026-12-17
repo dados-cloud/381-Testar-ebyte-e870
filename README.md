@@ -8,12 +8,12 @@ Integração de dois sensores Dragino (**LHT52** de temperatura/umidade e **LWL0
 |---|---|
 | Gateway E870 (Wi-Fi / packet forwarder) | ✅ Funcionando (inclusive validado pela internet móvel do celular via Wi-Fi STA) |
 | Gateway ouvindo os 8 canais da sub-banda 2 | ✅ Confirmado (`Center frequency 1 = 917100000`; conferir `Time zone = 0` após cada *Save config*) |
-| LHT52 → TTN → TagoIO | ✅ Funcionando (documentação serial corrigida para 115200 baud via AS-02) |
-| LWL02 → TTN → TagoIO | ✅ Funcionando (detecção testada) |
+| LHT52 → TTN → TagoIO | ✅ Funcionando (documentação serial corrigida para 115200 baud via placa adaptadora Type-C, fileira A) |
+| LWL02 → TTN → TagoIO | ✅ Funcionando (detecção testada; sonda na ponta do cabo) |
 | Painel TagoIO (padrão Enebras) | ✅ Pronto |
-| Base de Conhecimento (Bitrix24) | ✅ Guia estruturado criado |
+| Base de Conhecimento (Bitrix24) e Tutorial PDF | ✅ Guia estruturado e tutorial de 17 páginas ([Tutorial_LoRaWAN_Enebras.pdf](docs/Tutorial_LoRaWAN_Enebras.pdf)) |
 | Downlink | ⚠️ Falhando — correção do ganho de antena pendente |
-| 4G interno do gateway | ❌ Defeito isolado no módulo 4G / modelo (`CSQ = 0` com chip IoT Vivo); em análise com a EBYTE (`LG11` vs `LG12`), ver [docs/gateway-4g.md](docs/gateway-4g.md) |
+| 4G interno do gateway | ❌ Defeito isolado no módulo 4G (`CSQ = 0`, operadora vazia); modelo `E870-L915LG11-S` (`FW-9252-0-11`) confirmado na etiqueta, em contato com a EBYTE, ver [docs/gateway-4g.md](docs/gateway-4g.md) |
 
 ---
 
@@ -36,7 +36,7 @@ Integração de dois sensores Dragino (**LHT52** de temperatura/umidade e **LWL0
 
 | Papel | Modelo | Identificadores / Notas |
 |---|---|---|
-| Gateway LoRaWAN | **EBYTE E870-L915LG11-S** | AU915 (8 canais), FW `v2.4-Router-trsw-knup`, IMEI `866936073743344`, TTN `enebras-e870-01` (confirmar etiqueta `LG11`/`LG12`) |
+| Gateway LoRaWAN | **EBYTE E870-L915LG11-S** | AU915 (8 canais), FW `FW-9252-0-11` (`v2.4-Router-trsw-knup`), SN `S6202987S00031`, Gateway EUI `E870629870000031`, IMEI `866936073743344`, TTN `enebras-e870-01` |
 | Sensor temp./umidade | **Dragino LHT52** | AU915, DevEUI `A8404116BF63D5EF`, AppEUI `A840410000000100`, SN `HT526542831` |
 | Sensor de vazamento | **Dragino LWL02** | AU915, DevEUI `A84041A191633BF6`, JoinEUI `A840410000000107`, SN `WL026503414`, TTN `enebras-teste1` / `lwl02-01` |
 | Rádio ponto a ponto (fora do fluxo) | **EBYTE E220-900T30S** | UART 30 dBm — **não é LoRaWAN**; tem fio laranja soldado a confirmar |
@@ -50,10 +50,11 @@ Integração de dois sensores Dragino (**LHT52** de temperatura/umidade e **LWL0
 - [docs/01-gateway-e870.md](docs/01-gateway-e870.md) — configuração aplicada, confirmação dos 8 canais, bug do `Time zone = 253`, descoberta de IP via Wi-Fi, downlink no TTN e LEDs.
 - [docs/gateway-4g.md](docs/gateway-4g.md) — investigação do 4G, teste de controle com celular e análise de modelo (`LG11` vs `LG12`).
 - [docs/02-sensores-dragino.md](docs/02-sensores-dragino.md) — visão geral dos sensores Dragino (OTAA 1.0.3, AU915 FSB2 e segurança de chaves).
-- [docs/sensor-lht52.md](docs/sensor-lht52.md) — Dragino LHT52 (identificação, acesso serial 115200 via AS-02 e parâmetros de alcance).
-- [docs/sensor-lwl02.md](docs/sensor-lwl02.md) — sensor de vazamento de água (pinagem, cores dos fios USB-TTL, serial 115200, comandos `AT+C...` e testes).
+- [docs/sensor-lht52.md](docs/sensor-lht52.md) — Dragino LHT52 (identificação, acesso serial 115200 pela fileira A da placa Type-C e parâmetros de alcance).
+- [docs/sensor-lwl02.md](docs/sensor-lwl02.md) — sensor de vazamento de água (pinagem, cores padronizadas USB-TTL, serial 115200, sonda na ponta do cabo e testes).
 - [docs/dashboard-tagoio.md](docs/dashboard-tagoio.md) — painéis do TagoIO e como instalar.
 - [docs/guia-bitrix24.md](docs/guia-bitrix24.md) — índice do guia para a Base de Conhecimento no Bitrix24.
+- [docs/Tutorial_LoRaWAN_Enebras.pdf](docs/Tutorial_LoRaWAN_Enebras.pdf) — tutorial didático ilustrado (17 páginas: conceitos, passo a passo, diagnóstico, glossário e quiz).
 - [docs/teste-alcance.md](docs/teste-alcance.md) — diagnóstico das perdas de pacotes a partir dos exports do TTN.
 - [docs/troubleshooting.md](docs/troubleshooting.md) — sintomas observados, causas e ações recomendadas.
 - [docs/pendencias.md](docs/pendencias.md) — lista atualizada de pendências.

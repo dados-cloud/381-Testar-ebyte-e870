@@ -17,14 +17,15 @@
 
 | Fio | USB-TTL | LWL02 |
 |---|---|---|
-| Preto | GND | GND |
-| Amarelo | TXD | RX |
-| Verde | RXD | TX |
-| — | 3V3 e 5V | não ligar (VDD livre, pilhas alimentam) |
+| Preto | TXD | RX |
+| Roxo | RXD | TX |
+| Branco | GND | GND |
+| — | 3V3 e +5V | não ligar (VDD livre, pilhas alimentam) |
 
-Ligação sem solda (jumpers macho-macho direto nos furos).
+Ligação sem solda (jumpers macho-macho direto nos furos). A sonda de vazamento é a peça branca de dois pinos metálicos na ponta do cabo (não fica embaixo da caixa).
 
-> Ilustração 3D esperada em [docs/img/ligacao_lwl02_3d.png](img/README.md).
+![Ligação serial do LWL02](img/ligacao_lwl02_3d.jpg)
+*Ilustração 3D da ligação serial do LWL02 (as cores dos fios podem variar conforme os jumpers usados).*
 
 ## Acesso AT
 - **Baud 115200** (não 9600), final de linha CR+LF.

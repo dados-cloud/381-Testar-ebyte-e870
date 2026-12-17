@@ -18,8 +18,8 @@
 | 15/12/2026 | Tentativa de ajustar ganho de antena (downlink) no TTN via API | `eu1` retornou `invalid token` e `nam1` retornou `404` (gateways ficam em `eu1`); pendente refazer chave em `eu1` |
 | 16/12/2026 | Teste de controle do 4G pela internet móvel do celular (Wi-Fi STA, Vivo) | Funcionou — TTN conectado por IP de operadora móvel; defeito isolado no módulo 4G interno |
 | 16/12/2026 | Teste do chip IoT da Vivo e operação somente 4G (> 15 min) | Chip lido, `CSQ = 0` e operadora vazia; NET pisca a cada 2 s; TTN `connection_expired` |
-| 16/12/2026 | Checagem do catálogo EBYTE + contato aberto com suporte | Tabela EBYTE lista `E870-L915LG12-S` (sem 4G, 132,2 g) vs `LG11` (com 4G, 137,5 g); confirmar etiqueta e aguardar retorno da EBYTE |
-| 16/12/2026 | Verificação de configuração do gateway e documentação serial LHT52 | Bug do `Time zone = 253` voltou (corrigir para `0`); serial do LHT52 corrigida para **115200 baud** via adaptador **AS-02** |
+| 16/12/2026 | Checagem do catálogo EBYTE + confirmação na etiqueta + e-mail técnico | Confirmado `E870-L915LG11-S` (`FW-9252-0-11`, SN `S6202987S00031`); testado também APN `zap.vivo.com.br` PAP (`vivo`/`vivo`, `CSQ = 0`); e-mail técnico preparado para `support@cdebyte.com` |
+| 16/12/2026 | Verificação de configuração do gateway, padronização serial e tutorial | Bug do `Time zone = 253` voltou (`0` após cada salvamento); LHT52 corrigido para **115200 baud** via placa adaptadora Type-C (fileira A); cores USB-TTL padronizadas (`preto=TXD`, `roxo=RXD`, `branco=GND`); tutorial PDF de 17 páginas e imagens 3D gerados |
 
 ---
 

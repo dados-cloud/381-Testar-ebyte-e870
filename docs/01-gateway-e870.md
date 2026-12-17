@@ -4,15 +4,17 @@
 
 | Item | Valor |
 |---|---|
-| Modelo | `E870-L915LG11-S` (confirmar na etiqueta se `LG11` ou `LG12`, ver [gateway-4g.md](gateway-4g.md)) |
-| ID no TTN | `enebras-e870-01` (`eu1.cloud.thethings.network`) |
+| Modelo | `E870-L915LG11-S` (confirmado na etiqueta e página web; SN `S6202987S00031`, ver [gateway-4g.md](gateway-4g.md)) |
+| ID / EUI no TTN | `enebras-e870-01` · Gateway EUI `E870629870000031` |
 | IMEI (módulo 4G) | `866936073743344` |
+| MAC Wi-Fi | `20-9b-a9-cf-50-fc` |
 | Faixa | 915 MHz (plano **AU915**, sub-banda 2 / canais 8–15) |
 | Alimentação | 8–28 V DC, bornes `V+` / `V−` (medido na bancada: **12 V**) |
 | Internet | Wi-Fi da empresa (em funcionamento), Ethernet WAN ou **chip 4G** (defeito isolado no módulo interno, ver [gateway-4g.md](gateway-4g.md)) |
 | IP local | Obtido via DHCP na Wi-Fi (ex.: `.31` em 14/12; muda após reboot) |
 | Login web / token de sessão | `(guardado fora do repositório — pedir ao responsável)` |
-| Firmware observado | `v2.4-Router-trsw-knup` |
+| Firmware | `FW-9252-0-11` (página web exibe também `v2.4-Router-trsw-knup`) |
+| Conectores SMA (frente → trás) | 1º **Wi-Fi** (antena de haste) · 2º **4G** (`TX4G-XPL17-150`) · 3º **LoRa** (`TX915-XPL-100`) |
 | Botão `Reload` | Ao lado do slot SIM; segurado por **> 5 s** faz reset de fábrica. **Não usar sem autorização do time** |
 
 > **Regra de hardware:** nunca energizar o gateway sem a(s) antena(s) conectada(s).
@@ -86,4 +88,5 @@ O IP que responder **200** é o gateway. Em 14/12 foi `.31`, mas **o IP muda dep
 - O IP muda após reboot (DHCP). A página fica lenta se a Wi-Fi estiver fraca na posição do gateway.
 - O botão **Reload** ao lado do slot SIM, segurado por **> 5 s**, faz reset de fábrica (**não usar sem autorização**).
 
-> Ilustração 3D esperada em [docs/img/gateway_e870_3d.png](img/README.md) *(Ilustração 3D; a posição dos conectores do gateway é aproximada).*
+![Gateway E870: antenas, alimentação e LEDs](img/gateway_e870_3d.jpg)
+*Ilustração 3D; ordem dos conectores SMA de frente para trás: Wi-Fi (haste), 4G, LoRa.*

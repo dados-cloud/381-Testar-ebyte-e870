@@ -12,13 +12,15 @@
 | Porta USB-C | **NÃO é USB padrão!** Conector de sensor externo / serial via AS-02 |
 
 ## Acesso serial
-- O LHT52 não tem pinos expostos: a serial sai pela porta USB Type-C, pelo adaptador **AS-02 Program Converter**. (**Não ligar cabo USB comum direto no notebook.**)
-- Ligação (manual Dragino): USB-TTL **GND → GND**, **RXD → D+**, **TXD → A11**. Não ligar 3,3 V (pilhas alimentam).
+- O LHT52 não tem pinos expostos: a serial sai pela porta USB Type-C, por uma **placa adaptadora Type-C macho com pinos** (2 fileiras de 13). (**Não ligar cabo USB comum direto no notebook.**)
+- Usar a **fileira A** (a mais perto do plugue): **fio branco `GND → GND`**, **fio roxo `RXD → D+`**, **fio preto `TXD → A11`**. Não ligar `3,3 V` nem `5 V` (pilhas alimentam).
+- Sem resposta: virar o plugue Type-C (do outro lado os sinais saem na fileira B).
 - Terminal: **115200 baud**, 8N1, CR+LF.
 - Senha padrão `123456`, depois `ATZ`. Após 5 min sem digitar, pede a senha de novo.
 - Caixa sem parafusos (abre pelo meio). Pilhas: 2 × AAA LR03; trocar perto de 2,1 V.
 
-> Ilustração 3D esperada em [docs/img/ligacao_lht52_3d.png](img/README.md).
+![Ligação serial do LHT52](img/ligacao_lht52_3d.jpg)
+*Ilustração 3D da ligação serial do LHT52 pela placa adaptadora Type-C (se não responder, vire o plugue Type-C para testar a fileira B).*
 
 ---
 

@@ -1,11 +1,12 @@
 # Changelog
 
 ## [2026-12-16] – LoRaWAN
-- 4G: teste de controle pela internet móvel do celular OK; defeito isolado no módulo 4G interno; chip IoT Vivo testado (`CSQ = 0`).
-- 4G: tabela da EBYTE indica `LG11` = com 4G, `LG12` = sem 4G; confirmar etiqueta. Contato aberto com a EBYTE.
-- Gateway: bug do `Time zone = 253` voltou; reforçado na documentação (`Time zone = 0` após cada salvamento).
-- LHT52: corrigido acesso serial (**115200 baud**, adaptador **AS-02**).
-- Docs: pasta `docs/img/` para imagens 3D das ligações e guia para a Base de Conhecimento do Bitrix24 (`docs/guia-bitrix24.md`).
+- 4G: teste de controle pela internet móvel do celular OK; defeito isolado no módulo 4G interno; chip IoT Vivo testado (`CSQ = 0`); testado APN `zap.vivo.com.br` com PAP (`vivo`/`vivo`).
+- 4G: tabela da EBYTE indica `LG11` = com 4G, `LG12` = sem 4G; etiqueta confirma `E870-L915LG11-S`, firmware `FW-9252-0-11`. E-mail técnico preparado para a EBYTE.
+- Gateway: bug do `Time zone = 253` voltou; reforçado na documentação (`Time zone = 0` após cada salvamento) e documentada ordem dos conectores SMA (Wi-Fi, 4G, LoRa).
+- LHT52: corrigido acesso serial (**115200 baud**, placa adaptadora Type-C, fileira A).
+- Docs: cores dos fios USB-TTL padronizadas (`preto = TXD`, `roxo = RXD`, `branco = GND`); sonda do LWL02 corrigida (peça branca de 2 pinos na ponta do cabo).
+- Docs: imagens 3D em `docs/img/`, guia para o Bitrix24 (`docs/guia-bitrix24.md`) e tutorial em PDF (`docs/Tutorial_LoRaWAN_Enebras.pdf`).
 
 ## [2026-12-15] – LoRaWAN
 ### Adicionado

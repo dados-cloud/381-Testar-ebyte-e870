@@ -3,7 +3,7 @@
 | Sintoma | Causa provável | Ação |
 |---|---|---|
 | Time zone volta para 253 | Campo 0–255 grava −3 como 253 | Gravar `0` e conferir após cada salvamento |
-| Serial do LHT52 sem resposta a 9600 | Baud errado | Usar **115200**, pelo adaptador AS-02 (`GND→GND`, `RXD→D+`, `TXD→A11`) |
+| Serial do LHT52 sem resposta | Baud errado ou plugue Type-C virado | Usar **115200** pela fileira A da placa Type-C; se não responder, virar o plugue (fileira B) |
 | 4G com CSQ 0 e operadora vazia com qualquer chip | Módulo 4G interno (ou versão sem 4G) | Ver [gateway-4g.md](gateway-4g.md); usar Wi-Fi |
 | Perda de ~50–60 % e buracos de minutos, mesmo perto do gateway | O gateway só escuta 917,6–918,2 MHz (Center frequency 1 errado) | Contorno: `AT+CHS=918200000` no sensor. Definitivo: corrigir Center frequency 1 para `917100000` (resolvido em 15/12) |
 | Página do gateway não abre depois do reboot | O IP mudou (DHCP) | Repetir a varredura `ping` + `arp` + `curl` (ver [01-gateway-e870.md](01-gateway-e870.md)). Pedir reserva de IP à TI |

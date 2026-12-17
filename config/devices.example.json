@@ -8,11 +8,15 @@
   "networkServer": "TTN (eu1.cloud.thethings.network)",
   "gateway": {
     "model": "EBYTE E870-L915LG11-S",
+    "serialNumber": "S6202987S00031",
+    "gatewayEui": "E870629870000031",
     "ttnGatewayId": "enebras-e870-01",
     "imei": "866936073743344",
-    "firmware": "v2.4-Router-trsw-knup",
+    "wifiMac": "20-9b-a9-cf-50-fc",
+    "firmware": "FW-9252-0-11 (web: v2.4-Router-trsw-knup)",
     "networkMode": "Wi-Fi (DHCP)",
     "antennas": {
+      "smaOrderFrontToBack": ["Wi-Fi", "4G", "LoRa"],
       "lora": "TX915-XPL-100",
       "cellular4g": "TX4G-XPL17-150"
     },
@@ -22,7 +26,7 @@
     "eightChannelsConfirmed": true,
     "antennaGainDbiTtn": 3,
     "cellular": {
-      "status": "CSQ 0 (em investigação; próximo teste: chip IoT Vivo com APN zap.vivo.com.br ou smart.m2m.vivo.com.br)"
+      "status": "CSQ 0 e operadora vazia com chip comum e IoT Vivo (inclusive APN zap.vivo.com.br PAP vivo/vivo); aguardando retorno EBYTE"
     }
   },
   "devices": [
